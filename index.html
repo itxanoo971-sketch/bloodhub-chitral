@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f7f3" />
+  <meta name="description" content="BloodHub Chitral connects patients with willing blood donors through verified phone accounts and automatic blood-group matching." />
+  <title>BloodHub Chitral — Every drop brings hope</title>
+  <link rel="icon" type="image/png" href="/assets/bloodhub-logo.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+</head>
+<body>
+  <div class="topline"><span>CHITRAL'S COMMUNITY BLOOD DONATION NETWORK</span><span class="secure-note"><i class="dot"></i> Private accounts · Donor-controlled availability</span></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="BloodHub Chitral home">
+        <img src="/assets/bloodhub-logo.png" alt="BloodHub Chitral logo" />
+        <span class="brand-copy"><span class="brand-name">BloodHub <b>Chitral</b></span><span class="brand-tagline">Every drop brings hope.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="home">Home</button>
+        <button class="nav-link" data-view="requests">Blood needed</button>
+        <button class="nav-link" data-view="donors">Donors</button>
+        <button class="nav-link" data-view="notifications">Notifications <span class="nav-count" id="navCount" hidden>0</span></button>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" id="voiceButton" title="Enable voice alerts" aria-label="Enable voice alerts"><span class="icon">◖))</span></button>
+        <button class="btn btn-outline btn-sm" id="signinButton">Log in</button>
+        <button class="btn btn-primary btn-sm" id="headerJoinButton">Join network <span aria-hidden="true">↗</span></button>
+        <button class="avatar-button" id="accountButton" hidden aria-label="Account menu">BH</button>
+      </div>
+      <div class="account-menu" id="accountMenu" hidden><button type="button" id="editProfileButton">Profile settings</button><button type="button" id="signOutButton">Log out</button></div>
+      <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main id="appMain">
+    <section class="hero container" id="homeHero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-mark">✦</span> A helping hand, close to home</div>
+        <h1>Connect.<br /><em>Donate.</em> Save lives.</h1>
+        <p>When a patient needs blood, every moment matters. BloodHub Chitral connects requests with available, compatible donors across our community.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-large" data-action="post-request"><span class="blood-drop">♥</span> Request blood <span>→</span></button>
+          <button class="btn btn-light btn-large" data-action="join-donor"><span>＋</span> Become a donor</button>
+        </div>
+        <div class="hero-assurance"><span class="assurance-icon">✓</span><span>Phone-verified accounts</span><span class="assurance-sep">·</span><span>Donors choose when they're available</span></div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Blood donation and community support in the mountains of Chitral">
+        <div class="hero-art-overlay"></div>
+        <div class="hero-message"><span class="hero-message-small">TOGETHER FOR A HEALTHIER CHITRAL</span><strong>One community.<br />Many lives changed.</strong><span class="hero-heart">♥</span></div>
+        <div class="hero-art-caption">A local connection can make a life-changing difference.</div>
+      </div>
+    </section>
+
+    <section class="trust-strip container" aria-label="How BloodHub works">
+      <div class="trust-item"><span class="trust-icon">⌕</span><span><b>Smart matching</b><small>ABO/Rh screening</small></span></div>
+      <div class="trust-item"><span class="trust-icon">♧</span><span><b>Donor alerts</b><small>Targeted notifications</small></span></div>
+      <div class="trust-item"><span class="trust-icon">⌖</span><span><b>Local network</b><small>Chitral and nearby areas</small></span></div>
+      <div class="trust-item"><span class="trust-icon">♡</span><span><b>Donor choice</b><small>Accept or decline freely</small></span></div>
+    </section>
+
+    <section class="content-area container">
+      <div class="view-heading" id="sectionHeading">
+        <div><div class="eyebrow">COMMUNITY BOARD</div><h2 id="viewTitle">Find help. Give hope.</h2><p id="viewDescription">Live blood requests and available donors shared by verified members.</p></div>
+        <div class="heading-actions"><button class="btn btn-outline" data-action="enable-push">Enable phone alerts</button><button class="btn btn-primary" data-action="post-request">＋ Post a request</button></div>
+      </div>
+
+      <section class="view-panel" data-panel="home" id="homePanel">
+        <div class="dashboard-grid">
+          <article class="panel request-panel">
+            <div class="panel-head"><div><span class="section-kicker red-kicker">NEEDS IN OUR COMMUNITY</span><h3>Blood needed</h3></div><button class="text-link" data-view="requests">View all <span>→</span></button></div>
+            <div id="homeRequests" class="card-list"><div class="loading-state"><span class="spinner"></span> Loading live requests…</div></div>
+          </article>
+          <article class="panel donor-panel">
+            <div class="panel-head"><div><span class="section-kicker green-kicker">READY TO HELP</span><h3>Available donors</h3></div><button class="text-link" data-view="donors">View all <span>→</span></button></div>
+            <div id="homeDonors" class="card-list"><div class="loading-state"><span class="spinner"></span> Loading available donors…</div></div>
+          </article>
+        </div>
+        <div class="lower-grid">
+          <article class="panel my-panel"><div class="panel-head"><div><span class="section-kicker">YOUR ACTIVITY</span><h3>My blood requests</h3></div></div><div id="myRequests" class="card-list"><div class="empty-inline">Sign in to see your requests.</div></div></article>
+          <article class="panel safety-panel"><div class="safety-icon">✚</div><div><span class="section-kicker">A NOTE ON SAFETY</span><h3>People connect. Hospitals verify.</h3><p>Matching is an initial red-cell blood-group screen only. A hospital blood bank must confirm donor eligibility, the patient's sample, antibodies and crossmatch before transfusion.</p><button class="text-link" data-action="show-safety">Read our safety notice →</button></div></article>
+        </div>
+      </section>
+
+      <section class="view-panel" data-panel="requests" id="requestsPanel" hidden>
+        <div class="filter-row"><label class="field compact-field"><span>Blood group</span><select id="requestFilter"><option value="all">All groups</option><option>O-</option><option>O+</option><option>A-</option><option>A+</option><option>B-</option><option>B+</option><option>AB-</option><option>AB+</option></select></label><div class="filter-note">Open requests for your profile's city. Patient phone numbers are not shown publicly.</div><button class="btn btn-primary" data-action="post-request">＋ Post a request</button></div>
+        <div id="allRequests" class="request-grid"><div class="loading-state"><span class="spinner"></span> Loading live requests…</div></div>
+      </section>
+
+      <section class="view-panel" data-panel="donors" id="donorsPanel" hidden>
+        <div class="filter-row"><label class="field compact-field"><span>Can donate to</span><select id="donorFilter"><option value="all">All available groups</option><option>O-</option><option>O+</option><option>A-</option><option>A+</option><option>B-</option><option>B+</option><option>AB-</option><option>AB+</option></select></label><div class="filter-note">Only members who chose to appear in the donor list are shown. Contact details stay private.</div><button class="btn btn-primary" data-action="join-donor">＋ Register as donor</button></div>
+        <div id="allDonors" class="donor-grid"><div class="loading-state"><span class="spinner"></span> Loading available donors…</div></div>
+      </section>
+
+      <section class="view-panel" data-panel="notifications" id="notificationsPanel" hidden>
+        <div class="notification-tools"><p>Requests matched to your blood group and updates about donors accepting your requests appear here.</p><div class="inline-tools"><button class="text-link" data-action="voice-toggle">Voice alerts: <span id="voiceStatus">Off</span></button><button class="btn btn-outline btn-sm" data-action="enable-push">Enable web push</button></div></div>
+        <div id="notificationList" class="notification-list"><div class="empty-state"><div class="empty-icon">♧</div><h3>You're all caught up</h3><p>New compatible blood requests and donor responses will appear here.</p></div></div>
+      </section>
+    </section>
+
+    <section class="bottom-cta">
+      <div class="container bottom-cta-inner"><div><span class="section-kicker light-kicker">SMALL ACTION. BIG IMPACT.</span><h2>Someone nearby may need you.</h2><p>Join the Chitral donor network and choose when you're available to help.</p></div><button class="btn btn-white btn-large" data-action="join-donor">Join as a donor <span>→</span></button></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><div class="footer-brand"><img src="/assets/bloodhub-logo.png" alt=""/><div><b>BloodHub Chitral</b><small>Every drop brings hope.</small></div></div><p>Community connections for blood donation in Chitral.</p><div class="footer-links"><button data-action="show-privacy">Privacy</button><button data-action="show-safety">Safety</button><span>© <span id="year"></span> BloodHub Chitral</span></div></div></footer>
+
+  <dialog class="modal" id="authModal">
+    <form class="modal-card" id="authForm" method="dialog">
+      <button class="modal-close" type="button" data-close="authModal" aria-label="Close">×</button>
+      <div class="modal-logo"><img src="/assets/bloodhub-logo.png" alt=""/></div><span class="section-kicker">SECURE PHONE SIGN-IN</span><h2 id="authTitle">Join BloodHub Chitral</h2><p id="authHelp">Enter your mobile number. We'll send a one-time verification code by SMS.</p>
+      <div id="phoneStep"><label class="field"><span>Mobile number</span><input id="authPhone" type="tel" autocomplete="tel" placeholder="03XX XXXXXXX or +92…" required/><small>Use a number you can receive SMS on. It will be stored as your verified contact.</small></label><button class="btn btn-primary btn-full" type="submit">Send verification code →</button></div>
+      <div id="otpStep" hidden><label class="field"><span>6-digit verification code</span><input id="authOtp" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="000000" required/></label><button class="btn btn-primary btn-full" type="button" id="verifyOtpButton">Verify and continue →</button><button class="text-link resend-link" type="button" id="changePhoneButton">Use a different number</button></div>
+      <p class="modal-footnote">By continuing, you agree to use BloodHub responsibly and share donor details only with consent.</p>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="profileModal">
+    <form class="modal-card modal-wide" id="profileForm" method="dialog">
+      <button class="modal-close" type="button" data-close="profileModal" aria-label="Close">×</button>
+      <span class="section-kicker">YOUR COMMUNITY PROFILE</span><h2 id="profileTitle">Complete your profile</h2><p>Your phone is verified. Add your details to post requests or appear in the donor directory.</p>
+      <div class="form-grid">
+        <label class="field"><span>Full name</span><input id="profileName" required maxlength="90" placeholder="Your name"/></label>
+        <label class="field"><span>Verified phone</span><input id="profilePhone" disabled/></label>
+        <label class="field"><span>Blood group</span><select id="profileGroup" required><option value="">Choose group</option><option>O-</option><option>O+</option><option>A-</option><option>A+</option><option>B-</option><option>B+</option><option>AB-</option><option>AB+</option></select></label>
+        <label class="field"><span>City / district</span><input id="profileCity" value="Chitral" required maxlength="80"/></label>
+        <label class="field"><span>Area / village</span><input id="profileArea" required maxlength="100" placeholder="e.g. Chitral Town, Booni"/></label>
+        <label class="field"><span>Last donated (optional)</span><input id="lastDonation" type="date"/></label>
+      </div>
+      <div class="location-row"><div><b>Approximate location</b><small>Optional. Used only to estimate nearby donors. Your exact coordinates are never shown publicly.</small></div><div class="location-actions"><button class="btn btn-outline btn-sm" type="button" id="profileLocationButton">Use my location</button><button class="text-link" type="button" id="clearProfileLocation">Clear</button></div></div><div class="location-confirm" id="profileLocationStatus">No location shared.</div>
+      <label class="check-row"><input id="donorVisible" type="checkbox"/><span><b>Show me in the donor directory</b><small>Other signed-in members can see your name, blood group and area, but not your phone number.</small></span></label>
+      <label class="check-row"><input id="availableNow" type="checkbox"/><span><b>I'm currently available to donate</b><small>You can turn availability off at any time. Please only enable this if you are willing to be contacted.</small></span></label>
+      <label class="check-row"><input id="smsConsent" type="checkbox"/><span><b>Send me BloodHub SMS alerts</b><small>Optional. I agree to receive blood-request and response texts at my verified phone number. Carrier charges may apply.</small></span></label>
+      <label class="check-row consent-row"><input id="profileConsent" type="checkbox" required/><span><b>I consent to BloodHub storing these details to coordinate blood requests.</b><small>Do not enter another person's details without their permission.</small></span></label>
+      <div class="modal-actions"><button class="btn btn-light" type="button" data-close="profileModal">Cancel</button><button class="btn btn-primary" type="submit">Save profile →</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="requestModal">
+    <form class="modal-card modal-wide" id="requestForm" method="dialog">
+      <button class="modal-close" type="button" data-close="requestModal" aria-label="Close">×</button>
+      <span class="section-kicker red-kicker">REQUEST BLOOD</span><h2>Post a blood need</h2><p>Your verified phone number will be shared only with a donor who accepts your request.</p>
+      <div class="form-grid">
+        <label class="field field-span"><span>Patient name</span><input id="requestPatientName" maxlength="90" required placeholder="Name of the person who needs blood"/></label>
+        <label class="field"><span>Required blood group</span><select id="requestGroup" required><option value="">Choose group</option><option>O-</option><option>O+</option><option>A-</option><option>A+</option><option>B-</option><option>B+</option><option>AB-</option><option>AB+</option></select></label>
+        <label class="field"><span>Units needed</span><select id="requestUnits"><option value="1">1 unit</option><option value="2">2 units</option><option value="3">3 units</option><option value="4">4 units</option></select></label>
+        <label class="field field-span"><span>Hospital / blood bank</span><input id="requestHospital" maxlength="160" required placeholder="Hospital name"/></label>
+        <label class="field"><span>City / district</span><input id="requestCity" maxlength="80" required value="Chitral"/></label>
+        <label class="field"><span>Area / village</span><input id="requestArea" maxlength="100" required placeholder="Hospital area"/></label>
+        <label class="field"><span>Needed by</span><input id="neededBy" type="datetime-local" required/></label>
+        <label class="field field-span"><span>Additional details (optional)</span><textarea id="requestNotes" rows="3" maxlength="700" placeholder="Ward, blood bank instructions or other helpful details"></textarea></label>
+      </div>
+      <div class="location-row"><div><b>Share hospital location (optional)</b><small>Use this only if your device is at the selected hospital. Do not share a patient's home location.</small></div><button class="btn btn-outline btn-sm" type="button" id="requestLocationButton">Use my location</button></div><div class="location-confirm" id="requestLocationStatus">No coordinates attached.</div>
+      <div class="form-alert" id="requestAlert">Your request will be checked against donor ABO/Rh groups and alerts will be sent to compatible, available donors.</div>
+      <div class="modal-actions"><button class="btn btn-light" type="button" data-close="requestModal">Cancel</button><button class="btn btn-primary" type="submit">Post request and notify donors →</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="infoModal"><div class="modal-card"><button class="modal-close" type="button" data-close="infoModal" aria-label="Close">×</button><span class="section-kicker" id="infoKicker">INFORMATION</span><h2 id="infoTitle">About BloodHub</h2><div class="info-content" id="infoContent"></div><div class="modal-actions"><button class="btn btn-primary" type="button" data-close="infoModal">I understand</button></div></div></dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="alert-banner" id="configBanner" hidden><b>Site configuration required</b><span>The administrator must connect Supabase and deploy the database before accounts and live data are available.</span></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
