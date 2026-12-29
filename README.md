@@ -35,15 +35,14 @@ This project replaces the earlier browser-only prototype. It is a deployable web
 - A deployment host with HTTPS. The included Render configuration uses an always-on paid web-service tier by default; a sleeping/free service is not recommended for urgent donor alerts.
 - Optional: VAPID keys for Web Push; Twilio Messaging credentials for direct SMS alerts beyond OTP.
 
-## 1. Supabase project (already created)
+## 1. Create and configure Supabase
 
-The connected Supabase project is **Bloodhub chitral** (`shlainqrnvaqksqgaebb`) in Mumbai (`ap-south-1`). The baseline schema and security hardening migrations have already been applied and verified. The four tables are present with row-level security enabled; no sample patient or donor records were inserted.
-
-1. In **Authentication → Providers**, enable **Phone**.
-2. Configure an SMS provider in Supabase Auth and test a real OTP to a phone number you control. Supabase phone OTP requires a configured SMS provider; the application cannot send OTP messages on its own.
-3. The database schema is already installed. Do not rerun `sql/001_schema.sql` unless you are creating a separate clean project.
-4. In **Project Settings → API**, the Project URL and public publishable key are prefilled in `.env.example`. Get the private service-role key separately and keep it only in the Render server environment; never commit it to GitHub.
-5. In **Authentication → URL Configuration**, set your final website URL as an allowed site URL after you deploy it.
+1. Create a new project at [Supabase](https://supabase.com/).
+2. In **Authentication → Providers**, enable **Phone**.
+3. Configure an SMS provider in Supabase Auth and test a real OTP to a phone number you control. Supabase phone OTP requires a configured SMS provider; the application cannot send OTP messages on its own.
+4. In **SQL Editor**, run the complete file `sql/001_schema.sql`.
+5. In **Project Settings → API**, copy the Project URL, the anon/publishable key, and the service-role key. Keep the service-role key private; it belongs only in the server environment.
+6. In **Authentication → URL Configuration**, set your final website URL as an allowed site URL after you deploy it.
 
 The SQL enables row-level security, creates the tables and indexes, adds the donor-acceptance transaction, and enables Realtime for the notification table.
 
@@ -52,11 +51,11 @@ The SQL enables row-level security, creates the tables and indexes, adds the don
 Copy `.env.example` to `.env` and fill in:
 
 ```env
-SUPABASE_URL=https://shlainqrnvaqksqgaebb.supabase.co
-SUPABASE_ANON_KEY=sb_publishable_j2QibEwskK0p4KiqDEjf8w_9Vbt40k6
-SUPABASE_SERVICE_ROLE_KEY=PASTE_PRIVATELY_IN_RENDER
-VITE_SUPABASE_URL=https://shlainqrnvaqksqgaebb.supabase.co
-VITE_SUPABASE_ANON_KEY=sb_publishable_j2QibEwskK0p4KiqDEjf8w_9Vbt40k6
+SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+SUPABASE_ANON_KEY=YOUR_PUBLIC_ANON_OR_PUBLISHABLE_KEY
+SUPABASE_SERVICE_ROLE_KEY=YOUR_PRIVATE_SERVICE_ROLE_KEY
+VITE_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+VITE_SUPABASE_ANON_KEY=YOUR_PUBLIC_ANON_OR_PUBLISHABLE_KEY
 APP_ORIGIN=http://localhost:3000
 PORT=3000
 ```
@@ -111,7 +110,7 @@ Then open `http://localhost:5173`. Vite proxies `/api` calls to the Express serv
 
 ## 4. Deploy to Render
 
-1. Create an empty private GitHub repository named `bloodhub-chitral`, then upload/push this project to its root. The connected GitHub account currently has no repositories, so this manual repository creation is required before Render can deploy.
+1. Push this project to a private GitHub repository.
 2. In Render, create a **Blueprint** and select the repository (or create a Node web service manually).
 3. Use build command `npm install && npm run build` and start command `npm start`.
 4. Add the environment variables listed in `.env.example` in the Render dashboard. Set the `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` variables before the build because Vite embeds those public values into the built browser bundle.
